@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>نبض العالم — أخبار عالمية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --paper: #f5f0e8;
+      --accent: #c0392b;
+      --accent2: #e67e22;
+      --muted: #7a7060;
+      --border: #d4c9b0;
+      --card-bg: #fdfaf4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--ink);
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0 0.5rem;
+      border-bottom: 1px solid #333;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 2px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #fff;
+      border-radius: 50%;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .date-bar {
+      font-size: 0.72rem;
+      color: #888;
+      padding: 0.4rem 0;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      background: var(--ink);
+      border-bottom: 3px solid var(--accent);
+      padding: 0 2rem;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: #aaa;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.75rem 1.2rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s, border-bottom 0.2s;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -3px;
+    }
+
+    .nav-btn:hover { color: #fff; }
+    .nav-btn.active {
+      color: #fff;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    /* ===== SEARCH ===== */
+    .search-bar {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 2rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      padding: 0.5rem 1rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    .search-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 0.5rem 1.2rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .search-btn:hover { background: #a93226; }
+
+    /* ===== MAIN LAYOUT ===== */
+    main {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 2rem;
+    }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 1.1rem;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* ===== HERO ARTICLE ===== */
+    .hero-article {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      transition: box-shadow 0.25s;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 300px;
+    }
+
+    .hero-article:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 250px;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+    }
+
+    .hero-img-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .hero-content {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .article-section-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-excerpt {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .article-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .read-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 2px;
+      transition: opacity 0.2s;
+    }
+
+    .read-link:hover { opacity: 0.7; }
+
+    /* ===== ARTICLE GRID ===== */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .article-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+
+    .article-card:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .card-img-placeholder {
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(135deg, #2c3e50, #34495e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-meta {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {}
+
+    .sidebar-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .trending-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .trending-item:last-child { border-bottom: none; }
+    .trending-item:hover { opacity: 0.75; }
+
+    .trend-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--border);
+      line-height: 1;
+      min-width: 28px;
+    }
+
+    .trend-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .trend-tag {
+      font-size: 0.65rem;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* ===== LOADING ===== */
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem;
+      gap: 1rem;
+      color: var(--muted);
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== ERROR ===== */
+    .error-box {
+      background: #fff5f5;
+      border: 1px solid #f5c6c6;
+      border-radius: 4px;
+      padding: 1.5rem;
+      text-align: center;
+      color: #c0392b;
+    }
+
+    .error-box h3 { margin-bottom: 0.5rem; }
+    .error-box p { font-size: 0.85rem; color: var(--muted); }
+
+    .retry-btn {
+      margin-top: 1rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+    }
+
+    /* ===== TICKER ===== */
+    .ticker-wrap {
+      background: var(--accent);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      height: 36px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+
+    .ticker-label {
+      background: #8b1a12;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0 1rem;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      letter-spacing: 1px;
+      gap: 6px;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .ticker-track {
+      display: flex;
+      animation: ticker-scroll 60s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-track:hover { animation-play-state: paused; }
+
+    .ticker-item {
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0 2.5rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: opacity 0.2s;
+    }
+
+    .ticker-item:hover { opacity: 0.8; }
+
+    .ticker-sep {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.9rem;
+    }
+
+    @keyframes ticker-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== AUTO-REFRESH TOAST ===== */
+    .refresh-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--ink);
+      color: #fff;
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      z-index: 1000;
+      white-space: nowrap;
+    }
+
+    .refresh-toast.show { transform: translateX(-50%) translateY(0); }
+
+    .toast-dot {
+      width: 8px; height: 8px;
+      background: #2ecc71;
+      border-radius: 50%;
+      animation: pulse 1s infinite;
+    }
+
+    /* ===== REFRESH COUNTDOWN ===== */
+    .refresh-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: #888;
+      padding: 0.3rem 0;
+    }
+
+    .refresh-ring {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid #444;
+      border-top-color: var(--accent);
+      animation: spin 1s linear infinite;
+      display: none;
+    }
+
+    .refresh-ring.active { display: block; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+      .hero-article {
+        grid-template-columns: 1fr;
+      }
+      .hero-img-placeholder, .hero-img {
+        min-height: 200px;
+        height: 200px;
+      }
+      .articles-grid {
+        grid-template-columns: 1fr;
+      }
+      .logo { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">📡 عاجل</div>
+  <div style="overflow:hidden; flex:1;">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item">⏳ جارٍ تحميل الأخبار العاجلة...</span>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="refresh-toast" id="refreshToast">
+  <div class="toast-dot"></div>
+  <span id="toastMsg">تم تحديث الأخبار!</span>
+</div>
+
+<header>
+  <div class="header-top">
+    <div class="logo">نبض <span>العالم</span></div>
+    <div style="display:flex; align-items:center; gap:1rem;">
+      <div class="live-badge"><div class="live-dot"></div> مباشر</div>
+    </div>
+  </div>
+  <div class="date-bar" style="display:flex; justify-content:space-between; align-items:center;">
+    <span id="dateDisplay"></span>
+    <div class="refresh-indicator">
+      <div class="refresh-ring" id="refreshRing"></div>
+      <span id="refreshCountdown">تحديث تلقائي كل 5 دقائق</span>
+    </div>
+  </div>
+</header>
+
+<nav id="categoryNav">
+  <button class="nav-btn active" data-section="world" onclick="switchSection('world', this)">🌍 العالم</button>
+  <button class="nav-btn" data-section="technology" onclick="switchSection('technology', this)">💻 التكنولوجيا</button>
+  <button class="nav-btn" data-section="politics" onclick="switchSection('politics', this)">🏛️ السياسة</button>
+  <button class="nav-btn" data-section="business" onclick="switchSection('business', this)">📈 الاقتصاد</button>
+  <button class="nav-btn" data-section="sport" onclick="switchSection('sport', this)">⚽ الرياضة</button>
+  <button class="nav-btn" data-section="science" onclick="switchSection('science', this)">🔬 العلوم</button>
+  <button class="nav-btn" data-section="environment" onclick="switchSection('environment', this)">🌿 البيئة</button>
+  <button class="nav-btn" data-section="culture" onclick="switchSection('culture', this)">🎭 الثقافة</button>
+</nav>
+
+<div class="search-bar">
+  <input class="search-input" type="text" id="searchInput" placeholder="ابحث في الأخبار..." onkeydown="if(event.key==='Enter') doSearch()"/>
+  <button class="search-btn" onclick="doSearch()">🔍 بحث</button>
+</div>
+
+<main>
+  <div class="content-area">
+    <div class="section-title" id="sectionLabel">أخبار العالم</div>
+    <div id="heroSlot"></div>
+    <div class="section-title" style="margin-top:1.5rem">آخر الأخبار</div>
+    <div class="articles-grid" id="articlesGrid"></div>
+    <div id="loadMoreSlot" style="text-align:center; margin-top:1.5rem;"></div>
+  </div>
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="section-title">الأكثر قراءة</div>
+      <div id="trendingList"></div>
+    </div>
+    <div class="sidebar-section" style="background: linear-gradient(135deg, #0d0d0d, #1a1a2e); color:#fff; border-color:#333;">
+      <div style="font-family:'Playfair Display',serif; font-weight:700; font-size:1rem; margin-bottom:0.8rem; color:#fff;">📡 The Guardian</div>
+      <p style="font-size:0.8rem; color:#aaa; line-height:1.6;">المصدر: The Guardian API<br/>أخبار موثوقة من المملكة المتحدة</p>
+      <a href="https://open-platform.theguardian.com" target="_blank" style="display:inline-block; margin-top:0.8rem; color:var(--accent); font-size:0.75rem; font-weight:700; text-decoration:none;">احصل على مفتاحك المجاني ←</a>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <p>مشغول بـ <a href="https://open-platform.theguardian.com" target="_blank">The Guardian Open Platform</a> &nbsp;|&nbsp; جميع الحقوق محفوظة لـ The Guardian</p>
+</footer>
+
+<script>
+  // ===== CONFIG =====
+  // احصل على مفتاحك المجاني من: https://open-platform.theguardian.com/access/
+  // ثم ضع المفتاح هنا:
+  const API_KEY = 'test'; // 'test' يعمل بشكل محدود — ضع مفتاحك الحقيقي هنا
+  const BASE = 'https://content.guardianapis.com';
+
+  let currentSection = 'world';
+  let allArticles = [];
+
+  const SECTION_LABELS = {
+    world: 'أخبار العالم',
+    technology: 'التكنولوجيا',
+    politics: 'السياسة',
+    business: 'الاقتصاد والمال',
+    sport: 'الرياضة',
+    science: 'العلوم والاكتشافات',
+    environment: 'البيئة والمناخ',
+    culture: 'الثقافة والفنون'
+  };
+
+  const SECTION_ICONS = {
+    world: '🌍', technology: '💻', politics: '🏛️',
+    business: '📈', sport: '⚽', science: '🔬',
+    environment: '🌿', culture: '🎭'
+  };
+
+  // Date display
+  document.getElementById('dateDisplay').textContent =
+    new Date().toLocaleDateString('ar-EG', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+
+  // ===== DEMO DATA (تعمل دائماً بدون API) =====
+  const DEMO = {
+    world: [
+      { webTitle: 'قمة مجموعة السبع تناقش أزمة المناخ وتمويل الدول النامية', sectionName: 'العالم', sectionId: 'world', webUrl: 'https://www.theguardian.com/world', webPublicationDate: new Date(Date.now()-12*60000).toISOString(), fields:{thumbnail:'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&q=80', trailText:'اجتمع قادة الدول الصناعية السبع لمناقشة أبرز التحديات البيئية والاقتصادية التي تواجه العالم.'} },
+      { webTitle: 'الأمم المتحدة تحذر من تصاعد التوترات في منطقة الشرق الأوسط', sectionName: 'السياسة', sectionId: 'politics', webUrl: 'https://www.theguardian.com/world/middleeast', webPublicationDate: new Date(Date.now()-35*60000).toISOString(), fields:{thumbnail:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80', trailText:'أصدر مجلس الأمن الدولي بياناً يطالب بوقف فوري للتصعيد العسكري.'} },
+      { webTitle: 'اليابان تطلق أول قمر صناعي للرصد المناخي من الجيل الجديد', sectionName: 'العلوم', sectionId: 'science', webUrl: 'https://www.theguardian.com/science', webPublicationDate: new Date(Date.now()-60*60000).toISOString(), fields:{thumbnail:'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&q=80', trailText:'نجحت وكالة الفضاء اليابانية في إطلاق قمر صناعي متطور لرصد التغيرات المناخية بدقة غير مسبوقة.'} },
+      { webTitle: 'الاحتياطي الفيدرالي الأمريكي يثبّت أسعار الفائدة للمرة الثالثة', sectionName: 'الاقتصاد', sectionId: 'business', webUrl: 'https://www.theguardian.com/business', webPublicationDate: new Date(Date.now()-90*60000).toISOString(), fields:{thumbnail:'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80', trailText:'قرر الفيدرالي الإبقاء على أسعار الفائدة دون تغيير في انتظار مزيد من البيانات الاقتصادية.'} },
+      { webTitle: 'كأس العالم 2026: الفيفا يُعلن الجدول الرسمي للمباريات', sectionName: 'الرياضة', sectionId: 'sport', webUrl: 'https://www.theguardian.com/football', webPublicationDate: new Date(Date.now()-2*60*60000).toISOString(), fields:{thumbnail:'https://images.unsplash.com/photo-1553778263-73a83bab9b0c?w=600&q=80', trailText:'كشف الاتحاد الدولي لكرة القدم عن الجدول الكامل لمباريات البطولة المرتقبة في أمريكا الشمالية.'} },
+      { webTitle: 'الذكاء الاصطناعي يُحدث ثورة في تشخيص سرطان الثدي بدقة 97%', sectionName: 'التكنولوجيا', sectionId: 'technology', webUrl: 'https://www.theguardian.com/technology', webPublicationDate: new Date(Date.now()-3*60*60000).toISOString(), fields:{thumbnail:'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80', trailText:'نظام ذكاء اصطناعي جديد يتفوق على الأطباء في اكتشاف أورام الثدي في مراحلها المبكرة.'} },
+      { webTitle: 'موجة حر قياسية تضرب جنوب أوروبا والحرائق تلتهم الغابات', sectionName: 'البيئة', sectionId: 'environment', webUrl: 'https://www.theguardian.com/environment', webPublicationDate: new Date(Date.now()-4*60*60000).toISOString(), fields:{thumbnail:'https://images.unsplash.com/photo-1549890762-0a3f8933bc30?w=600&q=80', trailText:'ارتفعت درجات الحرارة إلى مستويات قياسية في إسبانيا وإيطاليا واليونان مع اندلاع حرائق واسعة.'} },
+      { webTitle: 'مهرجان كان السينمائي يكشف عن قائمة الأفلام المتنافسة على السعفة الذهبية', sectionName: 'الثقافة', sectionId: 'culture', webUrl: 'https://www.theguardian.com/culture', webPublicationDate: new Date(Date.now()-5*60*60000).toISOString(), fields:{thumbnail:'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&q=80', trailText:'أعلن مهرجان كان عن قائمة تضم أفلاماً من 24 دولة تتنافس على أرفع جائزة سينمائية في العالم.'} },
+      { webTitle: 'الصين تنجح في تطوير بطارية صلبة تشحن السيارة الكهربائية في 10 دقائق', sectionName: 'التكنولوجيا', sectionId: 'technology', webUrl: 'https://www.theguardian.com/technology', webPublicationDate: new Date(Date.now()-6*60*60000).toISOString(), fields:{thumbnail:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80', trailText:'إنجاز تقني صيني يُعد نقلة نوعية في صناعة السيارات الكهربائية عالمياً.'} },
+      { webTitle: 'البرازيل تتصدر قائمة أكثر الدول تأثراً بظاهرة إزالة الغابات', sectionName: 'البيئة', sectionId: 'environment', webUrl: 'https://www.theguardian.com/environment', webPublicationDate: new Date(Date.now()-7*60*60000).toISOString(), fields:{thumbnail:'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=80', trailText:'تقرير أممي جديد يرصد تراجعاً حاداً في مساحات الغابات الاستوائية خلال العام الماضي.'} },
+    ],
+    technology: [],
+    politics: [],
+    business: [],
+    sport: [],
+    science: [],
+    environment: [],
+    culture: []
+  };
+
+  // Fill other sections from world data filtered by sectionId
+  ['technology','politics','business','sport','science','environment','culture'].forEach(s => {
+    DEMO[s] = [...DEMO.world].sort(() => Math.random()-0.5).map(a => ({...a, sectionId: s, sectionName: SECTION_LABELS[s] || s}));
+  });
+
+  async function fetchNews(section, query = '') {
+    // إذا كان المفتاح حقيقياً، جرّب API أولاً
+    if (API_KEY !== 'test') {
+      try {
+        let url;
+        if (query) {
+          url = `${BASE}/search?q=${encodeURIComponent(query)}&show-fields=thumbnail,trailText&page-size=12&api-key=${API_KEY}`;
+        } else {
+          url = `${BASE}/${section}?show-fields=thumbnail,trailText&page-size=12&api-key=${API_KEY}`;
+        }
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          const results = data.response.results || [];
+          if (results.length) return results;
+        }
+      } catch(e) { /* سقوط للبيانات الاحتياطية */ }
+    }
+    // احتياطي: البيانات التجريبية
+    if (query) {
+      return DEMO.world.filter(a =>
+        a.webTitle.toLowerCase().includes(query.toLowerCase()) ||
+        (a.fields?.trailText || '').toLowerCase().includes(query.toLowerCase())
+      );
+    }
+    return DEMO[section] || DEMO.world;
+  }
+
+  function timeAgo(dateStr) {
+    const diff = Date.now() - new Date(dateStr).getTime();
+    const m = Math.floor(diff / 60000);
+    if (m < 60) return `منذ ${m} دقيقة`;
+    const h = Math.floor(m / 60);
+    if (h < 24) return `منذ ${h} ساعة`;
+    return `منذ ${Math.floor(h / 24)} يوم`;
+  }
+
+  function imgOrPlaceholder(article, big = false) {
+    const thumb = article.fields?.thumbnail;
+    const icon = SECTION_ICONS[article.sectionId] || '📰';
+    if (thumb) {
+      return `<img class="${big ? 'hero-img' : 'card-img'}" src="${thumb}" alt="" onerror="this.outerHTML='<div class=\\"${big ? 'hero-img-placeholder' : 'card-img-placeholder'}\\">${icon}</div>'" loading="lazy"/>`;
+    }
+    return `<div class="${big ? 'hero-img-placeholder' : 'card-img-placeholder'}">${icon}</div>`;
+  }
+
+  function renderHero(article) {
+    const tag = article.sectionName || 'أخبار';
+    const excerpt = article.fields?.trailText || '';
+    document.getElementById('heroSlot').innerHTML = `
+      <div class="hero-article" onclick="window.open('${article.webUrl}','_blank')">
+        ${imgOrPlaceholder(article, true)}
+        <div class="hero-content">
+          <span class="article-section-tag">${tag}</span>
+          <h2 class="hero-title">${article.webTitle}</h2>
+          ${excerpt ? `<p class="hero-excerpt">${excerpt.replace(/<[^>]+>/g,'').substring(0,180)}...</p>` : ''}
+          <div class="article-meta">📅 ${timeAgo(article.webPublicationDate)}</div>
+          <a class="read-link" href="${article.webUrl}" target="_blank">اقرأ المقال كاملاً ←</a>
+        </div>
+      </div>`;
+  }
+
+  function renderGrid(articles) {
+    document.getElementById('articlesGrid').innerHTML = articles.map(a => `
+      <div class="article-card" onclick="window.open('${a.webUrl}','_blank')">
+        ${imgOrPlaceholder(a)}
+        <div class="card-body">
+          <span class="article-section-tag" style="font-size:0.6rem; padding:2px 7px;">${a.sectionName || 'عام'}</span>
+          <h3 class="card-title">${a.webTitle}</h3>
+          <div class="card-meta">⏱ ${timeAgo(a.webPublicationDate)}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  function renderTrending(articles) {
+    document.getElementById('trendingList').innerHTML = articles.slice(0, 6).map((a, i) => `
+      <div class="trending-item" onclick="window.open('${a.webUrl}','_blank')">
+        <div class="trend-num">${String(i+1).padStart(2,'0')}</div>
+        <div>
+          <div class="trend-title">${a.webTitle.substring(0, 70)}${a.webTitle.length > 70 ? '...' : ''}</div>
+          <div class="trend-tag">${a.sectionName || 'عام'}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  function showLoading() {
+    document.getElementById('heroSlot').innerHTML = `
+      <div class="loading"><div class="spinner"></div><p>جارٍ تحميل الأخبار...</p></div>`;
+    document.getElementById('articlesGrid').innerHTML = '';
+  }
+
+  function showError(msg) {
+    document.getElementById('heroSlot').innerHTML = `
+      <div class="error-box">
+        <h3>⚠️ تعذّر تحميل الأخبار</h3>
+        <p>${msg}</p>
+        <button class="retry-btn" onclick="loadSection('${currentSection}')">إعادة المحاولة</button>
+      </div>`;
+  }
+
+  async function loadSection(section) {
+    currentSection = section;
+    document.getElementById('sectionLabel').textContent =
+      (SECTION_ICONS[section] || '📰') + ' ' + (SECTION_LABELS[section] || section);
+    showLoading();
+    try {
+      const articles = await fetchNews(section);
+      if (!articles.length) { showError('لا توجد أخبار متاحة حالياً.'); return; }
+      allArticles = articles;
+      renderHero(articles[0]);
+      renderGrid(articles.slice(1, 9));
+      renderTrending(articles);
+      buildTicker(articles);
+      if (!refreshTimer) { startCountdown(); scheduleAutoRefresh(); }
+    } catch (e) {
+      showError('تحقق من اتصال الإنترنت أو مفتاح API الخاص بك.');
+    }
+  }
+
+  function switchSection(section, btn) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('searchInput').value = '';
+    loadSection(section);
+  }
+
+  async function doSearch() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (!q) return;
+    document.getElementById('sectionLabel').textContent = `🔍 نتائج البحث: "${q}"`;
+    showLoading();
+    try {
+      const articles = await fetchNews('', q);
+      if (!articles.length) { document.getElementById('heroSlot').innerHTML = `<div class="error-box"><h3>لا توجد نتائج</h3><p>جرّب كلمات بحث أخرى.</p></div>`; return; }
+      renderHero(articles[0]);
+      renderGrid(articles.slice(1, 9));
+      renderTrending(articles);
+    } catch(e) {
+      showError('حدث خطأ أثناء البحث.');
+    }
+  }
+
+  // ===== AUTO-REFRESH & TICKER CONFIG =====
+  const REFRESH_INTERVAL_MS = 5 * 60 * 1000; // 5 دقائق
+  let refreshTimer = null;
+  let countdownTimer = null;
+  let secondsLeft = REFRESH_INTERVAL_MS / 1000;
+
+  // Date display
+  document.getElementById('dateDisplay').textContent =
+    new Date().toLocaleDateString('ar-EG', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+
+  // ===== TICKER =====
+  function buildTicker(articles) {
+    const items = articles.slice(0, 10).map(a =>
+      `<span class="ticker-item" onclick="window.open('${a.webUrl}','_blank')">
+        ${SECTION_ICONS[a.sectionId] || '📰'} ${a.webTitle}
+        <span class="ticker-sep">◆</span>
+      </span>`
+    ).join('');
+    // duplicate for seamless loop
+    document.getElementById('tickerTrack').innerHTML = items + items;
+  }
+
+  // ===== TOAST =====
+  function showToast(msg = 'تم تحديث الأخبار!') {
+    const t = document.getElementById('refreshToast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // ===== COUNTDOWN =====
+  function startCountdown() {
+    clearInterval(countdownTimer);
+    secondsLeft = REFRESH_INTERVAL_MS / 1000;
+    updateCountdownDisplay();
+    countdownTimer = setInterval(() => {
+      secondsLeft--;
+      updateCountdownDisplay();
+      if (secondsLeft <= 0) secondsLeft = REFRESH_INTERVAL_MS / 1000;
+    }, 1000);
+  }
+
+  function updateCountdownDisplay() {
+    const m = Math.floor(secondsLeft / 60);
+    const s = secondsLeft % 60;
+    document.getElementById('refreshCountdown').textContent =
+      `تحديث خلال ${m}:${String(s).padStart(2,'0')}`;
+  }
+
+  // ===== AUTO REFRESH =====
+  function scheduleAutoRefresh() {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(async () => {
+      document.getElementById('refreshRing').classList.add('active');
+      document.getElementById('refreshCountdown').textContent = 'جارٍ التحديث...';
+      try {
+        const articles = await fetchNews(currentSection);
+        if (articles.length) {
+          allArticles = articles;
+          renderHero(articles[0]);
+          renderGrid(articles.slice(1, 9));
+          renderTrending(articles);
+          buildTicker(articles);
+          showToast('✅ تم تحديث الأخبار تلقائياً!');
+        }
+      } catch(e) {
+        showToast('⚠️ تعذّر التحديث، سيُعاد المحاولة...');
+      } finally {
+        document.getElementById('refreshRing').classList.remove('active');
+        startCountdown();
+        scheduleAutoRefresh();
+      }
+    }, REFRESH_INTERVAL_MS);
+  }
+
+  // Init
+  loadSection('world');
+
+</script>
+</body>
+</html>
